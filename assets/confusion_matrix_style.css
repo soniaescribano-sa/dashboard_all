@@ -1,0 +1,207 @@
+/* ============================================================================
+   Tab 2: Confusion Matrix Styles
+   ============================================================================ */
+   /* Each tab */
+/* Color variables */
+:root {
+    --HEADER_YELLOW: #FFF200;
+    --HEADER_BEIGE: #F6E8B1;
+    --TOTAL_BLUE: #CFE0EA;
+    --GRID_GREY: #C9C9C9;
+    --CELL_CLICK_GREEN: rgba(144, 238, 144, 0.3);
+    --CELL_CLICK_RED: rgba(255, 99, 71, 0.3);
+    --FINAL_DIAG_COL_WIDTH: 250px;
+    --TOTAL_COL_WIDTH: 110px;
+}
+/* Main container */
+.cm-container {
+    padding: 4px;
+}
+.cm-controls-row {
+  display: flex;
+  align-items: center;     /* same vertical alignment */
+  gap: 20px;               /* spacing between controls */
+}
+.cm-org-dropdown {
+  flex: 1;                 /* takes remaining space */
+  min-width: 560px;        /* optional */
+}
+.cm-date-picker {
+  flex: 0 0 auto;          /* keep natural width */
+}
+/* File info text */
+.cm-file-info {
+    margin-top: 10px;
+    font-style: italic;
+}
+/* Confusion matrix wrapper */
+.cm-wrapper {
+    display: none;
+    width: 80%;
+    margin-top: 14px;
+}
+.cm-wrapper.visible {
+    display: block;
+}
+/* DERM Classification Banner */
+.cm-derm-banner {
+    background-color: var(--HEADER_YELLOW);
+    font-weight: 800;
+    text-align: center;
+    padding: 8px;
+    border-top: 1px solid var(--GRID_GREY);
+    border-left: 1px solid var(--GRID_GREY);
+    border-right: 1px solid var(--GRID_GREY);
+    border-bottom: none;
+    font-family: system-ui;
+    /* Banner covers only labelled columns - excludes Final Diagnosis AND Total */
+    width: calc(100% - var(--FINAL_DIAG_COL_WIDTH) - 0.97*var(--TOTAL_COL_WIDTH) ); /* the 0.97 was added manually, need to double check-*/
+    margin-left: var(--FINAL_DIAG_COL_WIDTH);
+    box-sizing: border-box;
+}
+/* Table container */
+.cm-table-container {
+    border: 1px solid var(--GRID_GREY);
+    border-top: none;
+    width: 100%;
+}
+/* DataTable base styles */
+.cm-table-container .dash-table-container {
+    overflow-y: hidden;
+    border: none;
+}
+/* Modal styles */
+.cm-modal {
+    display: none;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background-color: white;
+    border: 2px solid #333;
+    border-radius: 8px;
+    padding: 20px;
+    /* max-width: 700px; */
+    min-width: 130px;
+    width: fit-content;
+    max-width: calc(100vw - 0px);   /* 20px margin on each side */
+    max-height: 70vh;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
+    z-index: 9999;
+}
+.cm-modal.visible {
+    display: block;
+}
+.cm-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+.cm-modal-title {
+    margin: 0;
+}
+.cm-modal-close {
+    border: none;
+    background: none;
+    font-size: 24px;
+    cursor: pointer;
+    padding: 0;
+    line-height: 1;
+}
+/*.cm-modal-body {
+    max-height: 50vh;
+    overflow-y: auto;
+} */
+
+.cm-modal-body {
+    overflow: visible;
+}
+
+.cm-case-scroll {
+    max-height: 40vh;    /* adjust as needed */
+    overflow-y: auto;
+    margin-top: 8px;     /* space below "CaseID(s)" */
+}
+
+
+
+
+.cm-case-count {
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+.cm-case-label {
+    margin-bottom: 10px;
+}
+.cm-case-list {
+    padding-left: 20px;
+    margin-top: 10px;
+}
+.cm-case-item {
+    margin-bottom: 5px;
+}
+/* Backdrop */
+.cm-backdrop {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 9998;
+}
+.cm-backdrop.visible {
+    display: block;
+}
+/* Title colors */
+.cm-title-match {
+    color: green;
+    font-weight: 800;
+}
+.cm-title-mismatch {
+    color: red;
+    font-weight: 800;
+}
+
+.cm-modal-close {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background-color: #e0e0e0;   /* light grey circle */
+    border: none;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 18px;
+    font-weight: 600;
+    color: #555;
+
+    cursor: pointer;
+    padding: 0;                 /* important: keeps circle perfect */
+}
+
+.cm-modal-close:hover {
+    background-color: #d5d5d5;
+}
+
+
+/*
+.cm-modal-close {
+    position: absolute;
+    right: 30px;
+    top: 3px;
+} */
+
+
+.cm-modal-header {
+    display: flex;
+    align-items: center;
+}
+
+.cm-modal-close {
+    margin-left: 15px;
+}
